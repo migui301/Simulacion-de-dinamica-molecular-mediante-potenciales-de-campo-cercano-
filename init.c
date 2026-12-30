@@ -1,12 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include "md.h"
 
-#define N 512 //num de particulas
-#define L 10.0 //caja cubica
+void inicializar(Particula *p, int k, double L) {
 
-typedef struct {
-    double x, y, z; //poisicion
-    double vx, vy, vz; //velocidad
-    double fx, fy, fz; //fuerza
-} Particula;
+    for (int i = 0; i < n; i++) {
+        p[i].x = (i * 419 + k) % 512 * L / 512;
+        p[i].y = (i * 343 + k) % 512 * L / 512;
+        p[i].z = (i * 281 + k) % 512 * L / 512;
+        p[i].vx = (double)rand() / RAND_MAX - 0.5;
+        p[i].vy = (double)rand() / RAND_MAX - 0.5;
+        p[i].vz = (double)rand() / RAND_MAX - 0.5;
+    }
+
+}
