@@ -2,7 +2,7 @@
 #include <math.h>
 #include "md.h"
 
-double fuerzas(Particula *p, int n, double L, int rc){
+double fuerzas(Particula *p, int n, double k, int rc){
     int i, j;
     double ep = 0.0; //energia potencial
     double dx, dy, dz;
