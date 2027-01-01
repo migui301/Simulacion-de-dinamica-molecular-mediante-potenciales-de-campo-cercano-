@@ -2,13 +2,13 @@
 #include <math.h>
 #include "md.h"
 
-double fuerzas(Particula *p, int n, double L){
+double fuerzas(Particula *p, int n, double k, double rc) {
     int i, j;
     double ep; //energia potencial
     double dx, dy, dz;
     double r2, r2inv, r6inv, r12inv, fescalar, ecut;
-    for(i = 0, i < n; i++){
-        p[i].fx = p[i].fy = p[i].fz = 0 //se inicializan las fuerzas
+    for(i = 0; i < n; i++){
+        p[i].fx = p[i].fy = p[i].fz = 0; //se inicializan las fuerzas
     }
 
     for(i = 0; i < n-1; i++){
@@ -17,12 +17,12 @@ double fuerzas(Particula *p, int n, double L){
             dy = p[i].y - p[j].y;
             dz = p[i].z - p[j].z;
 
-            dx -= L * round(dx / L);
-            dy -= L * round(dy / L);
-            dz -= L * round(dz / L);
+            dx -= k * round(dx / k);
+            dy -= k * round(dy / k);
+            dz -= k * round(dz / k);
 
             r2 = (dx * dx) + (dy * dy) + (dz * dz);
-            if(r2 < (RC * RC) && r2 > 0.0){
+            if(r2 < (rc * rc) && r2 > 0.0){
                 r2inv = (1.0/r2);
                 r6inv = r2inv * r2inv * r2inv;
                 r12inv = r6inv * r6inv;
@@ -42,5 +42,6 @@ double fuerzas(Particula *p, int n, double L){
             }
         }
     }
+    printf("Fuerzas calculadas\n");
     return ep;
 }
