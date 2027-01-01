@@ -2,11 +2,16 @@
 #include <math.h>
 #include "md.h"
 
-double fuerzas(Particula *p, int n, double k, double rc) {
+double fuerzas(Particula *p, int n, double L, int rc){
     int i, j;
-    double ep; //energia potencial
+    double ep = 0.0; //energia potencial
     double dx, dy, dz;
-    double r2, r2inv, r6inv, r12inv, fescalar, ecut;
+    double r2, r2inv, r6inv, r12inv, fescalar;
+
+    double rc2inv = 1.0 / (rc * rc);
+    double rc6inv = rc2inv * rc2inv * rc2inv;
+    double ecut = 4.0 * rc6inv * (rc6inv - 1);
+
     for(i = 0; i < n; i++){
         p[i].fx = p[i].fy = p[i].fz = 0; //se inicializan las fuerzas
     }
